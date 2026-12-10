@@ -3,83 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajibola Francis | monday.com Builder</title>
+<title>Ajibola Francis | monday.com, n8n and GoHighLevel Automation</title>
 <style>
-body{font-family:Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#222}
+body{font-family:Arial,sans-serif;max-width:800px;margin:0 auto;padding:24px;line-height:1.7;color:#222}
 h1{margin-bottom:0}
-h2{border-bottom:2px solid #6161ff;padding-bottom:4px;margin-top:36px}
-h3{margin-bottom:4px}
+h2{border-bottom:2px solid #6161ff;padding-bottom:4px;margin-top:40px}
+h3{margin-bottom:4px;margin-top:18px}
 .card{background:#f5f5ff;padding:18px;border-radius:8px;margin:14px 0}
 a{color:#6161ff}
-.btn{display:inline-block;background:#6161ff;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;margin-top:6px}
+.btn{display:inline-block;background:#6161ff;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;margin-top:8px}
+.tools{font-size:14px;color:#444;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #ccd;padding:8px;text-align:left;vertical-align:top}
+th{background:#ececff}
 </style>
 </head>
 <body>
 <h1>Ajibola Francis</h1>
-<p>monday.com Work Management Builder | Available 9 AM - 5 PM PST</p>
-<p>I design and build connected monday.com systems: boards, groups, views, forms, formulas, automations, dashboards and permissions. I focus on clear structure, simple automations that add value, and systems teams actually use.</p>
+<p>Automation Specialist: monday.com, n8n, GoHighLevel and AI voice agents | Available 9 AM - 5 PM PST</p>
+<p>I design and build connected systems that capture requests, route work, follow up with people automatically, and give teams one place to see what needs attention. I focus on simple automations that add value, clear structure, and systems teams actually use.</p>
 <p><a href="mailto:081phranciz@gmail.com">081phranciz@gmail.com</a> | <a href="https://www.linkedin.com/in/ajibola-taiwo-95b193405/">LinkedIn</a></p>
 
-<h2>Project 1: Koka Shortlet Operations System</h2>
+<h2>Project 1: BrightSmile AI Voice Receptionist</h2>
 <div class="card">
 <h3>The problem</h3>
-<p>Koka Shortlet leases flats and villas in the UK and Thailand and sublets them on Airbnb and Booking.com. Maintenance problems, guest complaints and purchases were spread across WhatsApp, email, Dropbox and spreadsheets, so issues were lost, owners were unclear, and nobody could see the full picture.</p>
-<h3>What I built</h3>
-<p>One workspace in monday work management with three linked boards for three departments:</p>
+<p>A dental clinic in Lagos needs every call answered, patient questions handled accurately, and appointment requests recorded without double-booking, even when the front desk is busy or closed.</p>
+<h3>The solution</h3>
+<p>A voice receptionist that answers calls, answers clinic questions from a knowledge base, and books appointment requests into a live backend.</p>
+<h3>Voice agent design (ElevenLabs)</h3>
 <ul>
-<li><b>Maintenance Issues (25 items):</b> every issue structured with ID, flat, asset, category, issue type, reporter, source channel, dates, status, priority, assigned role, assignee, cost estimate and resolution notes. Items are organised in groups: Reported, Delivery and Approval Problems, Temporary Fixes, In Progress and Fixed.</li>
-<li><b>Guest Experience (10 items):</b> guest complaints, missing items, inspection findings and listing mismatches, each linked to the maintenance issue that fixes it.</li>
-<li><b>Procurement and Inventory (16 items):</b> purchases with supplier, cost, delivery status, reimbursement status and receipts, linked back to the issue they solve.</li>
+<li>Custom system prompt for natural phone conversation: short sentences, one question at a time, prices spoken in words, no lists or symbols.</li>
+<li>Knowledge base covering opening hours, services, prices and consultation information. The agent answers only from this material, and when it has no answer it says so and gives the clinic number.</li>
+<li>Safety rules: no diagnosis or medical advice. Severe pain, swelling, bleeding or accidents are treated as urgent, and breathing or swallowing problems are sent to the nearest emergency room.</li>
+<li>Guided booking: full name, phone number (read back digit by digit), reason for visit, and preferred date and time. Everything is repeated back, and booking happens only after the caller confirms.</li>
+<li>Date logic: the agent receives the current time, converts words like "tomorrow" into exact dates, and sends YYYY-MM-DD and 24-hour HH:MM.</li>
+<li>Response handling: the agent behaves differently for "booked", "invalid" and tool failure, and never says "booked" unless the backend confirms.</li>
+</ul>
+<h3>Backend workflow (n8n)</h3>
+<ul>
+<li>Webhook receives a POST request with five required string fields: full_name, phone, reason, preferred_date, preferred_time.</li>
+<li>Validation enforces clinic hours: Monday to Friday 8 AM to 5 PM, Saturday 9 AM to 1 PM, closed Sunday.</li>
+<li>A double-booking check treats every slot not marked Cancelled as taken.</li>
+<li>Valid requests are saved to Google Sheets with the status Pending, and the clinic is notified by email.</li>
+<li>The workflow returns a JSON response with a status and a plain-language message that the agent reads aloud.</li>
+<li>Staff confirm or cancel requests by phone and update the status in the sheet.</li>
+</ul>
+<h3>Testing</h3>
+<p>I tested the webhook directly with Hoppscotch to confirm the request and response, deleted the test rows, then ran full test calls from greeting to saved booking.</p>
+<p class="tools"><b>Tools:</b> ElevenLabs, n8n, Google Sheets, email, Hoppscotch, webhooks, JSON.</p>
+<a class="btn" href="https://canva.link/qoo987u22dg8wo0">Watch the walkthrough</a>
+</div>
+
+<h2>Project 2: Brightdesk Lead Follow-Up and Booking System</h2>
+<div class="card">
+<h3>The problem</h3>
+<p>A virtual support business needs to turn enquiries into booked 20-minute calls without losing leads, and give the team a clear view of who needs attention.</p>
+<h3>The solution</h3>
+<p>An end-to-end system in GoHighLevel: capture the enquiry, book the call, follow up automatically, and track each lead through a pipeline.</p>
+<h3>What I built</h3>
+<ul>
+<li><b>Three-page funnel:</b> branded landing page, booking page and thank-you page.</li>
+<li><b>Enquiry form with conditional logic:</b> name, email, phone, support needed, urgency and consent. Choosing "Not Sure Yet" reveals an extra question, so the form stays short for everyone else.</li>
+<li><b>Booking calendar:</b> 20-minute calls on weekdays, with buffer time and minimum notice, synced with Google Calendar to prevent double bookings, and a redirect to the thank-you page.</li>
+<li><b>Custom fields and pipeline:</b> a Business Support Enquiries pipeline with stages, and custom fields for call outcome, next action and call notes.</li>
+<li><b>Workflow 1, New Enquiry:</b> creates the opportunity, sends a branded welcome email with a booking button, alerts the owner, and sends a reminder if the lead has not booked.</li>
+<li><b>Workflow 2, Booking:</b> confirms the booking and sends reminders 24 hours and 1 hour before the call.</li>
+<li><b>Post-call and no-show workflows:</b> a thank-you email after a completed call and a rebooking email after a no-show, triggered by the appointment status.</li>
+<li><b>Email templates</b> in the brand colours, with buttons.</li>
+<li><b>Proposal template:</b> a two-page PDF with three support plans and an acceptance block, prepared for GoHighLevel Documents and Contracts.</li>
+<li><b>Team views:</b> smart lists and a pipeline board.</li>
+</ul>
+<h3>Design principle</h3>
+<p>The pipeline shows where each lead is in the journey. Tags hold permanent labels like source, and smart lists are filtered views, not progress trackers. This keeps the CRM clean as it grows.</p>
+<p class="tools"><b>Tools:</b> GoHighLevel funnels, forms, calendars, pipelines, workflows, email templates, Google Calendar sync.</p>
+</div>
+
+<h2>Project 3: Glow Consultation Agent</h2>
+<div class="card">
+<p>A consultation agent built in GoHighLevel for Glow, handling consultation enquiries and bookings. The walkthrough shows the agent and its flow from first enquiry to booked consultation.</p>
+<p class="tools"><b>Tools:</b> GoHighLevel.</p>
+<a class="btn" href="https://canva.link/jzpo2injgbwz42s">Watch the walkthrough</a>
+</div>
+
+<h2>Project 4: Koka Shortlet Operations System</h2>
+<div class="card">
+<h3>The problem</h3>
+<p>Koka Shortlet leases flats and villas in the UK and Thailand and sublets them on Airbnb and Booking.com. Maintenance problems, guest complaints and purchases were spread across WhatsApp, email, Dropbox and spreadsheets, so issues were lost and owners were unclear.</p>
+<h3>The solution</h3>
+<p>One workspace in monday work management with three linked boards for three departments.</p>
+<h3>Boards</h3>
+<ul>
+<li><b>Maintenance Issues (25 items):</b> ID, flat, asset, category, issue type, reporter, source channel, dates, status, priority, assigned role, assignee, cost estimate and resolution notes, organised in groups by stage.</li>
+<li><b>Guest Experience (10 items):</b> complaints, missing items and inspection findings, each linked to the maintenance issue that fixes it.</li>
+<li><b>Procurement and Inventory (16 items):</b> purchases with supplier, cost, delivery and reimbursement status, linked back to the issue they solve.</li>
 </ul>
 <h3>How it works</h3>
 <ul>
-<li>A <b>"Report an Issue" form</b> is the single front door for WhatsApp, email, Airbnb, Booking.com, Dropbox, Google Sheets and inspections. New reports land in the Reported group automatically.</li>
-<li><b>Priority sets the deadline:</b> Urgent 1 day, High 3 days, Medium 7 days, Low 14 days.</li>
-<li><b>Formulas</b> for Days Open and Days Past Due measure delays.</li>
-<li><b>Four views:</b> Kanban by status, Calendar by due date, Gantt, and Table.</li>
-<li><b>Automations:</b> assignment notifications, overdue alerts, a follow-up when an issue stays untouched for 3 days, urgent escalation to the Head of Operations, assigned role set by issue type, resolved date filled in when an issue is fixed, and items moved to the right group automatically.</li>
-<li><b>Connected boards</b> let one issue show its purchase and its guest complaint, so a problem is traced from guest feedback to purchase to repair.</li>
-<li><b>Dashboard</b> with issues per flat, average resolution time, team workload, cost by category, issue frequency, overdue issues, status distribution and source channels.</li>
-<li><b>Permissions plan</b> for eight roles, from Head of Operations with full edit access to HR and Legal with view-only access.</li>
-<li><b>User guide</b> written for onboarding new team members.</li>
+<li>A "Report an Issue" form is the single front door for WhatsApp, email, Airbnb, Booking.com, Dropbox, Google Sheets and inspections.</li>
+<li>Priority sets the deadline: Urgent 1 day, High 3 days, Medium 7 days, Low 14 days.</li>
+<li>Formulas for Days Open and Days Past Due measure delays without a timeline column.</li>
+<li>Kanban, Calendar, Gantt and Table views for different users.</li>
+<li>Connected boards with mirror columns show an issue's purchase, supplier and delivery status in one row.</li>
+<li>Automations for assignment alerts, overdue alerts, three-day stall follow-up, urgent escalation, role assignment by issue type, resolved dates and group moves.</li>
+<li>A dashboard for issues per flat, resolution time, workload by role, cost by category, issue frequency, overdue issues, status and source channels.</li>
+<li>A role-based permissions plan for eight roles, and a team user guide for onboarding.</li>
 </ul>
+<p class="tools"><b>Tools:</b> monday work management, forms, formulas, connect boards, mirror columns, dashboards, automations.</p>
 <a class="btn" href="https://canva.link/36nmseur561by01">Watch the walkthrough</a>
 </div>
 
-<h2>Project 2: StitchFlow Order Management System</h2>
+<h2>Project 5: StitchFlow Order Management System</h2>
 <div class="card">
 <h3>The problem</h3>
-<p>A tailoring business handles many customers at once, each with measurements, a style, a deadline and a payment. When this lives in notebooks and chats, orders run late, enquiries are forgotten and nobody knows what is finished.</p>
-<h3>What I built</h3>
+<p>A tailoring business handles many customers at once, each with measurements, a style, a deadline and a payment. When this lives in notebooks and chats, orders run late and enquiries are forgotten.</p>
+<h3>The solution</h3>
 <ul>
 <li><b>Customers board:</b> one record per customer, so details are stored once.</li>
-<li><b>Orders board:</b> every garment in production, linked to its customer, with statuses showing each stage from new to ready for pickup.</li>
-<li><b>Enquiries board:</b> every new request in one place, so no potential customer is lost.</li>
-<li><b>Enquiry form:</b> new customers submit their request, and it appears on the Enquiries board with no manual copying.</li>
-<li><b>Brand identity:</b> navy and gold colours with a thread-and-needle logo, applied to the form and workspace so the system feels like a real product.</li>
+<li><b>Orders board:</b> every garment in production, linked to its customer, with statuses from new to ready for pickup.</li>
+<li><b>Enquiries board:</b> every new request in one place.</li>
+<li><b>Enquiry form:</b> new requests land on the Enquiries board with no manual copying.</li>
+<li><b>Brand identity:</b> navy and gold with a thread-and-needle logo, applied to the form and workspace.</li>
 </ul>
-<h3>Design approach</h3>
-<p>I started from the questions an owner asks every day: What is due? Who is waiting? Who enquired this week? Then I built the boards, columns and statuses to answer those questions at a glance.</p>
+<p class="tools"><b>Tools:</b> monday work management, forms, connected boards, statuses.</p>
 <a class="btn" href="https://canva.link/8d7q1fbfluijj7g">Watch the walkthrough</a>
 </div>
 
-<h2>Project 3: Real Estate CRM</h2>
-<div class="card">
-<h3>The problem</h3>
-<p>A real estate business needs to track leads, property enquiries and follow-ups in one organised place instead of scattered notes and messages.</p>
-<h3>What I built</h3>
-<p>A CRM in monday.com to manage the sales pipeline from first enquiry to closed deal.</p>
-<ul>
-<li><b>Leads and contacts:</b> a record for each enquiry with the person's name, phone, email and the property they asked about.</li>
-<li><b>Deal pipeline:</b> status stages that show where each lead stands, from new enquiry to closed.</li>
-<li><b>Owners and follow-up:</b> a person assigned to each lead, with dates for the next action.</li>
-</ul>
-<h3>The standards it taught me</h3>
-<p>Reviewer feedback on this build shaped how I work now. Every board gets clear groups so work is organised by stage, every project gets several views (table, Kanban, calendar) so different people can see the same data their own way, and I build in monday work management with a structure that scales. I applied these standards in the Koka and StitchFlow systems above.</p>
-</div>
-  
-<h2>Skills</h2>
-<p>Boards, groups, views (Table, Kanban, Calendar, Gantt), forms, formula columns, connected boards and mirror columns, dashboards, native automations, role-based permissions planning, user guides and handoff documentation. Currently expanding into Make, n8n and API integrations.</p>
+<h2>API and Integration Experience</h2>
+<table>
+<tr><th>Integration</th><th>How it works</th></tr>
+<tr><td>ElevenLabs to n8n</td><td>A webhook tool sends a POST request with five required JSON string fields to an n8n production webhook URL. n8n returns a JSON status the voice agent reads.</td></tr>
+<tr><td>n8n to Google Sheets</td><td>Validated bookings are saved as rows with a Pending status, and the sheet is used for double-booking checks.</td></tr>
+<tr><td>n8n to email</td><td>Clinic notifications are sent when a request is saved.</td></tr>
+<tr><td>API testing</td><td>Requests and responses tested in Hoppscotch before connecting the agent.</td></tr>
+<tr><td>GoHighLevel to Google Calendar</td><td>Two-way calendar sync that prevents double bookings.</td></tr>
+<tr><td>GoHighLevel workflows and email</td><td>Triggers from form submissions and appointment status changes send templated emails and update opportunities.</td></tr>
+<tr><td>monday.com connected boards</td><td>Connect and mirror columns link issues, purchases and guest items across three boards.</td></tr>
+</table>
+<p><b>Next:</b> monday.com API (GraphQL), Make scenarios, and GoHighLevel API calls through n8n.</p>
+
+<h2>Skills and Tools</h2>
+<p><b>monday.com:</b> boards, groups, views, forms, formulas, connected boards, dashboards, automations, permissions.<br>
+<b>n8n:</b> webhooks, validation logic, Google Sheets, email notifications, JSON responses.<br>
+<b>GoHighLevel:</b> funnels, conditional forms, calendars, pipelines, workflows, email templates, smart lists.<br>
+<b>AI voice agents:</b> ElevenLabs, prompt design, knowledge bases, tool calling.<br>
+<b>API testing:</b> Hoppscotch.<br>
+<b>Delivery:</b> process mapping, user guides, handover documentation, walkthrough videos.</p>
 
 <h2>Education and Training</h2>
 <p>Techcrush<br>KOKA Academy: Monday.com Academy</p>
